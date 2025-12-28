@@ -1,4 +1,5 @@
 import './App.css';
+import Simulator from './components/Simulator';
 
 function App() {
   return (
@@ -22,6 +23,10 @@ function App() {
           </a>
         </p>
       </header>
+
+      <main style={{ padding: 16 }}>
+        <Simulator />
+      </main>
     </div>
   );
 }

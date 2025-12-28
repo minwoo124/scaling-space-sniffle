@@ -68,3 +68,15 @@ This section has moved here: [https://vitejs.dev/guide/build.html](https://vitej
 ### Troubleshooting
 
 This section has moved here: [https://vitejs.dev/guide/troubleshooting.html](https://vitejs.dev/guide/troubleshooting.html)
+
+## Simulator & OpenRouter (DeepSeek)
+
+- 로컬에서 시뮬레이터를 실행하려면:
+  1. 의존성 설치: `npm install`
+  2. 개발 서버 시작: `npm start`
+  3. 브라우저에서 `http://localhost:3000` 접속
+
+- OpenRouter(DeepSeek) 사용 방법:
+  - **환경변수**: `REACT_APP_OPENROUTER_API_KEY` 또는 `OPENROUTER_API_KEY`로 설정한 뒤 앱을 재시작합니다.
+  - **앱 내 설정**: Simulator 우측의 Settings에서 API 키를 붙여넣어 저장할 수 있습니다 (개발 편의용, localStorage 보관).
+  - 처음에는 `Mock` 모드로 동작을 확인한 뒤 `OpenRouter` 모드로 전환하여 실제 LLM 응답을 확인하세요.
