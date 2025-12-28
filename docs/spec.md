@@ -10,6 +10,11 @@
   - traits: Record<string, number> (예: {친절: 7, 호기심: 5})
   - goals: string[]
   - notes: string
+  - mbti?: string (예: "INTJ")
+  - gender?: string (예: "female", "male", "non-binary", "other")
+  - sexualOrientation?: string (예: "heterosexual", "gay", "bisexual", "pansexual", "other")
+  - narrative?: string (캐릭터의 서사/백스토리)
+  - appearance?: string (외관/스타일 설명)
 
 - Action (LLM 출력 예상)
   - text: string (자유 텍스트 행위 설명)

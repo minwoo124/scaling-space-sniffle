@@ -10,9 +10,11 @@ export async function predictActionMock(character) {
   const emotions = ['neutral', 'happy', 'sad', 'angry', 'curious'];
 
   // pseudo-random deterministic-ish selection
-  const seed = (character.name || 'a').length + (character.goals?.join(',').length || 0);
+  const seed = (character.name || 'a').length + (character.goals?.join(',').length || 0) + (character.mbti?.length || 0);
   const idx = Math.floor(Math.abs(Math.sin(seed + Date.now())) * actions.length) % actions.length;
-  const emotion = emotions[Math.floor(Math.random() * emotions.length)];
+  // favor curiosity for high 호기심 trait
+  let emotion = emotions[Math.floor(Math.random() * emotions.length)];
+  if ((character.traits?.호기심 || 0) >= 7 && Math.random() < 0.6) emotion = 'curious';
 
   // Simulate network delay
   await new Promise((res) => setTimeout(res, 400 + Math.random() * 600));

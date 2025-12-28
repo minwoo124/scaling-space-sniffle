@@ -1,20 +1,30 @@
 import { predictActionMock } from '../services/mockAI';
 
+// stepSimulation now runs one step for ALL active characters
 export async function stepSimulation(state, aiProvider = { predictAction: predictActionMock }) {
-  const character = state.characters[0]; // MVP: single character
-  const aiResponse = await aiProvider.predictAction(character);
+  const characters = state.characters || [];
 
-  const action = {
-    step: state.step + 1,
-    text: aiResponse.text,
-    emotion: aiResponse.emotion,
-    confidence: aiResponse.confidence || null,
-    timestamp: new Date().toISOString()
-  };
+  // call AI for each character in parallel
+  const responses = await Promise.all(
+    characters.map((character) => aiProvider.predictAction(character).then((res) => ({ character, res })))
+  );
+
+  const nextStep = state.step + 1;
+  const timestamp = new Date().toISOString();
+
+  const actions = responses.map(({ character, res }) => ({
+    step: nextStep,
+    characterId: character.id,
+    characterName: character.name,
+    text: res.text,
+    emotion: res.emotion,
+    confidence: res.confidence || null,
+    timestamp
+  }));
 
   return {
     ...state,
-    step: state.step + 1,
-    log: [...state.log, action]
+    step: nextStep,
+    log: [...state.log, ...actions]
   };
 }
