@@ -1,12 +1,12 @@
 import { predictActionMock } from '../services/mockAI';
 
 // stepSimulation now runs one step for ALL active characters
-export async function stepSimulation(state, aiProvider = { predictAction: predictActionMock }) {
+export async function stepSimulation(state, aiProvider = { predictAction: predictActionMock }, context = {}) {
   const characters = state.characters || [];
 
-  // call AI for each character in parallel
+  // call AI for each character in parallel, passing context (simBaseYear, worldEvents, worldBackground)
   const responses = await Promise.all(
-    characters.map((character) => aiProvider.predictAction(character).then((res) => ({ character, res })))
+    characters.map((character) => aiProvider.predictAction(character, context).then((res) => ({ character, res })))
   );
 
   const nextStep = state.step + 1;
@@ -22,9 +22,11 @@ export async function stepSimulation(state, aiProvider = { predictAction: predic
     timestamp
   }));
 
+  const prevLog = Array.isArray(state.log) ? state.log : [];
+
   return {
     ...state,
     step: nextStep,
-    log: [...state.log, ...actions]
+    log: [...prevLog, ...actions]
   };
 }

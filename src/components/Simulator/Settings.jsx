@@ -22,7 +22,7 @@ export default function Settings({ mode, setMode, apiKey, setApiKey }) {
   }
 
   return (
-    <div style={{ padding: 8, border: '1px solid #eee', borderRadius: 6, marginTop: 12 }}>
+    <div className="panel" style={{ marginTop: 12 }}>
       <h4>설정</h4>
       <div style={{ marginBottom: 8 }}>
         <label>모드: </label>
